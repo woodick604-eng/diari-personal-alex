@@ -1,0 +1,52 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    // Funció d'autenticació
+    function isAuth() {
+      return request.auth != null;
+    }
+
+    // L'usuari accedeix únicament a la seva carpeta
+    function isOwnerPath(userId) {
+      return isAuth() && request.auth.uid == userId;
+    }
+
+    // Validació de tipus de fitxer
+    function isImage() {
+      return request.resource.contentType.matches('image/.*');
+    }
+
+    // Limitació de mida: màxim 10 MB per foto HD, 1 MB per miniatura
+    function isHDSizeOk() {
+      return request.resource.size <= 10 * 1024 * 1024;
+    }
+
+    function isThumbSizeOk() {
+      return request.resource.size <= 1 * 1024 * 1024;
+    }
+
+    // Fotos HD
+    match /photos/{userId}/{dayKey}/{fileName} {
+      allow read: if isOwnerPath(userId);
+      allow create: if isOwnerPath(userId) && isImage() && isHDSizeOk();
+      allow delete: if isOwnerPath(userId);
+      allow update: if false; // Les fotos no s'actualitzen, s'eliminen i recreen
+    }
+
+    // Miniatures
+    match /thumbnails/{userId}/{dayKey}/{fileName} {
+      allow read: if isOwnerPath(userId);
+      allow create: if isOwnerPath(userId) && isImage() && isThumbSizeOk();
+      allow delete: if isOwnerPath(userId);
+      allow update: if false;
+    }
+
+    // Fotos originals (opcional, si l'usuari activa "guardar original")
+    match /originals/{userId}/{dayKey}/{fileName} {
+      allow read: if isOwnerPath(userId);
+      allow create: if isOwnerPath(userId) && isImage();
+      allow delete: if isOwnerPath(userId);
+    }
+  }
+}

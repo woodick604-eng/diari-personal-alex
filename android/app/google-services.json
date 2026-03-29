@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "292771551816",
+    "project_id": "diari-personal-88761",
+    "storage_bucket": "diari-personal-88761.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:292771551816:android:c59df79797f2a9859ad67d",
+        "android_client_info": {
+          "package_name": "com.alex.diari_personal"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD50Vhn1TnBfjBC73qbC7t-dN4gidVdv0g"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

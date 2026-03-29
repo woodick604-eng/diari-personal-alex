@@ -1,0 +1,1 @@
+ /Users/alex/.gemini/antigravity/scratch/diari_personal/.dart_tool/flutter_build/3b50fda57a8d2d063237437f8b5fc1f1/native_assets.yaml: 

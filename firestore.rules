@@ -1,0 +1,61 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Funció d'autenticació
+    function isAuth() {
+      return request.auth != null;
+    }
+
+    // Comprova que el userId de la petició coincideix amb l'autenticat
+    function isOwner(userId) {
+      return isAuth() && request.auth.uid == userId;
+    }
+
+    // Validació d'una DiaryEntry
+    function isValidEntry() {
+      let data = request.resource.data;
+      return data.keys().hasAll(['userId', 'dayKey', 'timestamp', 'type', 'createdAt', 'updatedAt'])
+        && data.userId == request.auth.uid
+        && data.type in ['note', 'photo', 'gps', 'location'];
+    }
+
+    // Col·lecció: users
+    match /users/{userId} {
+      allow read, write: if isOwner(userId);
+    }
+
+    // Col·lecció: diary_days
+    match /diary_days/{dayDoc} {
+      allow read: if isAuth() && resource.data.userId == request.auth.uid;
+      allow create: if isAuth() && request.resource.data.userId == request.auth.uid;
+      allow update: if isAuth() && resource.data.userId == request.auth.uid;
+      allow delete: if isAuth() && resource.data.userId == request.auth.uid;
+    }
+
+    // Col·lecció: diary_entries
+    match /diary_entries/{entryId} {
+      allow read: if isAuth() && resource.data.userId == request.auth.uid;
+      allow create: if isAuth() && isValidEntry();
+      allow update: if isAuth() && resource.data.userId == request.auth.uid
+                    && request.resource.data.userId == request.auth.uid;
+      allow delete: if isAuth() && resource.data.userId == request.auth.uid;
+    }
+
+    // Col·lecció: gps_points
+    match /gps_points/{pointId} {
+      allow read: if isAuth() && resource.data.userId == request.auth.uid;
+      allow create: if isAuth() && request.resource.data.userId == request.auth.uid;
+      allow update: if false; // Els punts GPS no s'editen
+      allow delete: if isAuth() && resource.data.userId == request.auth.uid;
+    }
+
+    // Col·lecció: media (metadades opcionals)
+    match /media/{mediaId} {
+      allow read: if isAuth() && resource.data.userId == request.auth.uid;
+      allow create: if isAuth() && request.resource.data.userId == request.auth.uid;
+      allow delete: if isAuth() && resource.data.userId == request.auth.uid;
+      allow update: if isAuth() && resource.data.userId == request.auth.uid;
+    }
+  }
+}

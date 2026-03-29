@@ -1,0 +1,76 @@
+name: diari_personal
+description: Diari personal privat - quadern de bitàcola diari
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.3.0 <4.0.0'
+  flutter: ">=3.22.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # Firebase core
+  firebase_core: ^3.6.0
+  firebase_auth: ^5.3.1
+  cloud_firestore: ^5.4.4
+  firebase_storage: ^12.3.3
+
+  # State management
+  flutter_riverpod: ^2.5.1
+  riverpod_annotation: ^2.3.5
+
+  # Navigation
+  go_router: ^14.3.0
+
+  # Image handling
+  image_picker: ^1.1.2
+  flutter_image_compress: ^2.3.0
+  cached_network_image: ^3.4.1
+  photo_view: ^0.15.0
+
+  # GPS & Maps
+  geolocator: ^13.0.1
+  google_maps_flutter: ^2.9.0
+
+  # Background tasks
+  flutter_background_service: ^5.0.5
+  workmanager: ^0.5.2
+
+  # Local storage & persistence
+  shared_preferences: ^2.3.2
+  hive_flutter: ^1.1.0
+
+  # Utilities
+  intl: ^0.19.0
+  uuid: ^4.5.1
+  path_provider: ^2.1.4
+  path: ^1.9.0
+  collection: ^1.18.0
+  equatable: ^2.0.5
+  logger: ^2.4.0
+  connectivity_plus: ^6.0.5
+  permission_handler: ^11.3.1
+
+  # UI
+  flutter_staggered_animations: ^1.1.1
+  shimmer: ^3.0.0
+  flutter_map: ^7.0.2      # alternativa offline a Google Maps
+  latlong2: ^0.9.0
+  timeago: ^3.7.0
+  image: ^4.2.0
+  google_fonts: ^6.2.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+  build_runner: ^2.4.8
+  riverpod_generator: ^2.4.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/
+    - assets/icons/

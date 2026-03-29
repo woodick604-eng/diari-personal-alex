@@ -1,0 +1,216 @@
+Flutter crash report.
+Please report a bug at https://github.com/flutter/flutter/issues.
+
+## command
+
+flutter build apk --release
+
+## exception
+
+ProcessException: ProcessException: Process exited abnormally with exit code 1:
+
+Welcome to Gradle 8.7!
+
+Here are the highlights of this release:
+ - Compiling and testing with Java 22
+ - Cacheable Groovy script compilation
+ - New methods in lazy collection properties
+
+For more details see https://docs.gradle.org/8.7/release-notes.html
+
+
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Cannot locate tasks that match 'app:tasks' as project 'app' not found in root project 'android'.
+
+* Try:
+> Run gradlew projects to get a list of available projects.
+> For more on name expansion, please refer to https://docs.gradle.org/8.7/userguide/command_line_interface.html#sec:name_abbreviation in the Gradle documentation.
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 1s
+  Command: /Users/alex/.gemini/antigravity/scratch/diari_personal/android/gradlew app:tasks --all --console=auto
+
+```
+#0      RunResult.throwException (package:flutter_tools/src/base/process.dart:125:5)
+#1      _DefaultProcessUtils.run (package:flutter_tools/src/base/process.dart:321:19)
+<asynchronous suspension>
+#2      flavorUndefinedHandler.<anonymous closure> (package:flutter_tools/src/android/gradle_errors.dart:269:38)
+<asynchronous suspension>
+#3      AndroidGradleBuilder.buildGradleApp (package:flutter_tools/src/android/gradle.dart:503:40)
+<asynchronous suspension>
+#4      AndroidGradleBuilder.buildApk (package:flutter_tools/src/android/gradle.dart:223:5)
+<asynchronous suspension>
+#5      BuildApkCommand.runCommand (package:flutter_tools/src/commands/build_apk.dart:140:5)
+<asynchronous suspension>
+#6      FlutterCommand.run.<anonymous closure> (package:flutter_tools/src/runner/flutter_command.dart:1394:27)
+<asynchronous suspension>
+#7      AppContext.run.<anonymous closure> (package:flutter_tools/src/base/context.dart:153:19)
+<asynchronous suspension>
+#8      CommandRunner.runCommand (package:args/command_runner.dart:212:13)
+<asynchronous suspension>
+#9      FlutterCommandRunner.runCommand.<anonymous closure> (package:flutter_tools/src/runner/flutter_command_runner.dart:372:9)
+<asynchronous suspension>
+#10     AppContext.run.<anonymous closure> (package:flutter_tools/src/base/context.dart:153:19)
+<asynchronous suspension>
+#11     FlutterCommandRunner.runCommand (package:flutter_tools/src/runner/flutter_command_runner.dart:308:5)
+<asynchronous suspension>
+#12     run.<anonymous closure>.<anonymous closure> (package:flutter_tools/runner.dart:130:9)
+<asynchronous suspension>
+#13     AppContext.run.<anonymous closure> (package:flutter_tools/src/base/context.dart:153:19)
+<asynchronous suspension>
+#14     main (package:flutter_tools/executable.dart:93:3)
+<asynchronous suspension>
+```
+
+## flutter doctor
+
+```
+[32m[✓][39m Flutter (Channel stable,
+    3.22.2, on macOS 26.1
+    25B5042k darwin-arm64
+    (Rosetta), locale es-ES)
+    [32m•[39m Flutter version 3.22.2
+      on channel stable at
+      /Users/alex/.gemini/an
+      tigravity/scratch/flut
+      ter_sdk/flutter
+    [32m•[39m Upstream repository
+      https://github.com/flu
+      tter/flutter.git
+    [32m•[39m Framework revision
+      761747bfc5 (1 year, 10
+      months ago),
+      2024-06-05 22:15:13
+      +0200
+    [32m•[39m Engine revision
+      edd8546116
+    [32m•[39m Dart version 3.4.3
+    [32m•[39m DevTools version
+      2.34.3
+
+[32m[✓][39m Android toolchain -
+    develop for Android
+    devices (Android SDK
+    version 36.1.0)
+    [32m•[39m Android SDK at
+      /Users/alex/Library/An
+      droid/sdk
+    [32m•[39m Platform android-36.1,
+      build-tools 36.1.0
+    [32m•[39m Java binary at:
+      /Applications/Android
+      Studio.app/Contents/jb
+      r/Contents/Home/bin/ja
+      va
+    [32m•[39m Java version OpenJDK
+      Runtime Environment
+      (build
+      21.0.9+-14787801-b1163
+      .94)
+    [32m•[39m All Android licenses
+      accepted.
+
+[31m[✗][39m Xcode - develop for iOS
+    and macOS
+    [31m✗[39m Xcode installation is
+      incomplete; a full
+      installation is
+      necessary for iOS and
+      macOS development.
+      Download at:
+      https://developer.appl
+      e.com/xcode/
+      Or install Xcode via
+      the App Store.
+      Once installed, run:
+        sudo xcode-select
+        --switch
+        /Applications/Xcode.
+        app/Contents/Develop
+        er
+        sudo xcodebuild
+        -runFirstLaunch
+    [31m✗[39m CocoaPods not
+      installed.
+        CocoaPods is used to
+        retrieve the iOS and
+        macOS platform
+        side's plugin code
+        that responds to
+        your plugin usage on
+        the Dart side.
+        Without CocoaPods,
+        plugins will not
+        work on iOS or
+        macOS.
+        For more info, see
+        https://flutter.dev/
+        platform-plugins
+      To install see
+      https://guides.cocoapo
+      ds.org/using/getting-s
+      tarted.html#installati
+      on for instructions.
+
+[32m[✓][39m Chrome - develop for the
+    web
+    [32m•[39m Chrome at
+      /Applications/Google
+      Chrome.app/Contents/Ma
+      cOS/Google Chrome
+
+[32m[✓][39m Android Studio (version
+    2025.3)
+    [32m•[39m Android Studio at
+      /Applications/Android
+      Studio.app/Contents
+    [32m•[39m Flutter plugin can be
+      installed from:
+      🔨
+      https://plugins.jetbra
+      ins.com/plugin/9212-fl
+      utter
+    [32m•[39m Dart plugin can be
+      installed from:
+      🔨
+      https://plugins.jetbra
+      ins.com/plugin/6351-da
+      rt
+    [32m•[39m Java version OpenJDK
+      Runtime Environment
+      (build
+      21.0.9+-14787801-b1163
+      .94)
+
+[31m[☠][39m Connected device (the
+    doctor check crashed)
+    [31m✗[39m Due to an error, the
+      doctor check did not
+      complete. If the error
+      message below is not
+      helpful, please let us
+      know about this issue
+      at
+      https://github.com/flu
+      tter/flutter/issues.
+    [31m✗[39m Exception: Connected
+      device exceeded
+      maximum allowed
+      duration of
+      0:04:30.000000
+    [32m•[39m 
+
+[32m[✓][39m Network resources
+    [32m•[39m All expected network
+      resources are
+      available.
+
+[33m![39m Doctor found issues in 2
+  categories.
+```
